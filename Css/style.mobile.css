@@ -2,6 +2,9 @@
 
 body {
   font-size: 16px;
+  background:
+    radial-gradient(circle at top, rgba(255, 205, 221, 0.66), transparent 36%),
+    linear-gradient(180deg, #fff8f5 0%, #ffe5eb 52%, #fff9f6 100%);
 }
 
 .tree-container {
@@ -38,12 +41,18 @@ body {
   max-width: 92vw;
   font-size: 1.05rem;
   text-align: center;
-  color: #000000;
-  font-family: 'Courier New', Courier, monospace;
+  color: #2d151b;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   white-space: pre-line;
   z-index: 3;
   opacity: 0;
   pointer-events: none;
+  padding: 0.9rem 0.85rem;
+  border-radius: 1.1rem;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(255,255,255,0.68);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 30px rgba(153, 57, 80, 0.12);
 }
 
 .signature {
@@ -102,9 +111,104 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+.love-notes {
+  position: fixed;
+  left: 50%;
+  bottom: 26vw;
+  transform: translateX(-50%) translateY(14px);
+  width: min(92vw, 360px);
+  min-width: 0;
+  padding: 1rem 0.95rem 0.95rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.84), rgba(255,242,246,0.8));
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 18px 28px rgba(153, 57, 80, 0.13);
+  backdrop-filter: blur(10px);
+  z-index: 7;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.love-notes.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.love-notes-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a04b62;
+  margin-bottom: 0.65rem;
+  text-align: center;
+}
+
+.love-note-text {
+  margin: 0 0 0.8rem;
+  min-height: 4.5rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #41252e;
+  text-align: center;
+}
+
+.love-note-text.is-changing {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.love-note-button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ec718d, #dd4c70);
+  font-size: 0.95rem;
+}
+
+.interaction-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 42vw;
+  transform: translateX(-50%) translateY(14px);
+  width: min(84vw, 300px);
+  padding: 0.72rem 0.88rem;
+  border-radius: 999px;
+  text-align: center;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.68);
+  box-shadow: 0 16px 24px rgba(153, 57, 80, 0.11);
+  backdrop-filter: blur(10px);
+  color: #704451;
+  font-size: 0.9rem;
+  z-index: 8;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.interaction-hint.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.interaction-hint.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(18px);
+}
+
+.burst-heart {
+  color: #e85a7f;
+  font-size: 1.1rem;
+}
+
+.burst-sparkle {
+  color: #f0b96c;
+  font-size: 0.85rem;
+}
+
 /* Ajusta los pétalos flotantes */
 .floating-petal {
   width: 13px;
   height: 18px;
 }
-
